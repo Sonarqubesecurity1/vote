@@ -45,6 +45,7 @@ pipeline {
                             $SONAR_SCANNER_HOME/bin/sonar-scanner \
                                 -Dsonar.projectKey=docker-compose-jenkins \
                                 -Dsonar.sources=. \
+                                -Dsonar.exclusions=venv/** \
                                 -Dsonar.host.url=http://192.168.1.10:9090 \
                                 -Dsonar.login=sqp_e90f7f33f031348b23864fc0c28181cc46799c69
                         '''
