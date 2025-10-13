@@ -8,6 +8,7 @@ pipeline {
         DOCKERHUB_CREDENTIALS = credentials('DOCKER-HUB')
         IMAGE_TAG = "v${BUILD_NUMBER}"
         LATEST_TAG = "latest"
+        SONAR_SCANNER_HOME = tool 'sonarqube-scanner'
     }
 
     stages {
