@@ -68,7 +68,7 @@ stages {
 
 
     }// -Dsonar.login=sqp_3c33ff4c6eab07de3e212c91c5a80c72f26c066c,  -Dsonar.host.url=http://192.168.1.111:9090 \
-  } */
+  }
 
 
     
@@ -117,7 +117,7 @@ post {
                             <p>Consultez les logs ici : <a href=\"${env.BUILD_URL}\">${env.BUILD_URL}</a></p>
                         </body>
                      </html>""",
-            to: 'obympeespoir@gmail.com,
+            to: 'obympeespoir@gmail.com',
             from: 'oldpipa16@gmail.com',
             replyTo: 'oldpipa16@gmail.com',
             mimeType: 'text/html'
