@@ -41,8 +41,41 @@ stages {
         }
     }*/
 
+    stage ('SAST- SONARQUBE') {
+
+    steps {
+            timeout (time: 3600, unit: 'SECONDS'){
+
+            withSonarQubeEnv('sonarqube') {
+
+            sh 'echo $SONAR_SCANNER_HOME'
+          
+            sh '''
+          
+                $SONAR_SCANNER_HOME/bin/sonar-scanner \
+                        -Dsonar.projectKey=docker-compose-jenkins \
+                        -Dsonar.sources=. \
+                        -Dsonar.host.url=http://192.168.1.10:9090 \
+                        -Dsonar.login=sqp_e90f7f33f031348b23864fc0c28181cc46799c69
+ 
+            '''
+
+            }
+
+            waitForQualityGate (abortPipeline: true)
+              
+       }
+
+
+    }// -Dsonar.login=sqp_3c33ff4c6eab07de3e212c91c5a80c72f26c066c,  -Dsonar.host.url=http://192.168.1.111:9090 \
+  } */
+
+
     
-    stage('BUILD IMAGE DOCKER') {
+
+
+    
+    /*stage('BUILD IMAGE DOCKER') {
 
         steps {
             
@@ -71,7 +104,7 @@ stages {
             //sh 'docker compose up -d'
         }
     }
-} // fin du bloc stages
+} // fin du bloc stages */
 
 post {
     success {
@@ -84,7 +117,7 @@ post {
                             <p>Consultez les logs ici : <a href=\"${env.BUILD_URL}\">${env.BUILD_URL}</a></p>
                         </body>
                      </html>""",
-            to: 'obympeespoir@gmail.com, dangawa2000@gmail.com, oldpipa16@gmail.com, ndiayekhardiata2024@gmail.com',
+            to: 'obympeespoir@gmail.com,
             from: 'oldpipa16@gmail.com',
             replyTo: 'oldpipa16@gmail.com',
             mimeType: 'text/html'
